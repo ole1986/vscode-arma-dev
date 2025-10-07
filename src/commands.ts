@@ -57,6 +57,22 @@ export class ArmaDevCommands {
                     await armaTools.unbinarizeConfig(args.fsPath);
                     vscode.window.showInformationMessage(path.basename(args.fsPath) + ' successfully unbinarized');
                     break;
+                case 'armadev.paaToPngFile':
+                    if (!args) {
+                        vscode.window.showInformationMessage('Run this command from explorer context for *.cpp files');
+                        return;
+                    }
+                    await armaTools.paaToPngFile(args.fsPath);
+                    vscode.window.showInformationMessage(path.basename(args.fsPath) + ' successfully converted to PNG');
+                    break;
+                case 'armadev.pngToPaaFile':
+                    if (!args) {
+                        vscode.window.showInformationMessage('Run this command from explorer context for *.bin files');
+                        return;
+                    }
+                    await armaTools.pngToPaaFile(args.fsPath);
+                    vscode.window.showInformationMessage(path.basename(args.fsPath) + ' successfully converted to PAA');
+                    break;
                 case 'armadev.previewControl':
                     if (!args) {
                         vscode.window.showInformationMessage('Please run this command from explorer context menu');
@@ -72,18 +88,18 @@ export class ArmaDevCommands {
                             enableScripts: true,
                             retainContextWhenHidden: true
                         }
-                      );
+                    );
 
-                      const dialogMode = <number>vscode.workspace.getConfiguration('arma-dev').get('dialogAxisMode', 0);
-                      const preview = new DialogViewer(this.ctx, panel.webview, { path: args.fsPath, mode: dialogMode });
-                      panel.onDidDispose(() => preview.dispose());
+                    const dialogMode = <number>vscode.workspace.getConfiguration('arma-dev').get('dialogAxisMode', 0);
+                    const preview = new DialogViewer(this.ctx, panel.webview, { path: args.fsPath, mode: dialogMode });
+                    panel.onDidDispose(() => preview.dispose());
 
-                      try {
+                    try {
                         await preview.OutputHtml();
-                      } catch {
+                    } catch {
                         vscode.window.showErrorMessage('Arma 3: Preview parser failed on ' + filename);
                         panel.dispose();
-                      }
+                    }
                     break;
                 case 'armadev.previewControlJump':
                     vscode.workspace.openTextDocument(args.path).then((doc) => {
@@ -103,12 +119,12 @@ export class ArmaDevCommands {
                     ok = await armaTools.generateKey();
                     if (ok) {
                         vscode.window.showInformationMessage('Save the private key into configuration?',
-                        { title: 'Yes', isCloseAffordance: false },
-                        { title: 'No', isCloseAffordance: false }).then((value) => {
-                            if (value.title !== 'Yes') return;
-                            ArmaDev.Self.Config.privateKey = ArmaDev.Self.Config.name + '.biprivatekey';
-                            ArmaDev.Self.saveConfig();
-                        });
+                            { title: 'Yes', isCloseAffordance: false },
+                            { title: 'No', isCloseAffordance: false }).then((value) => {
+                                if (value.title !== 'Yes') return;
+                                ArmaDev.Self.Config.privateKey = ArmaDev.Self.Config.name + '.biprivatekey';
+                                ArmaDev.Self.saveConfig();
+                            });
                         vscode.window.showInformationMessage('BI keys successfully generated');
                     }
                     break;
