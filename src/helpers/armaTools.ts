@@ -26,15 +26,15 @@ export async function packFolder(withPrefix: boolean): Promise<any> {
         return Promise.reject('No configuration found');
     }
 
-    if (!fs.existsSync( path.join(workingDir, config.buildPath))) {
-        fs.mkdirSync( path.join(workingDir, config.buildPath));
+    if (!fs.existsSync(path.join(workingDir, config.buildPath))) {
+        fs.mkdirSync(path.join(workingDir, config.buildPath));
     }
 
     let promises = [];
 
     if (config.serverDirs !== undefined) {
         config.serverDirs.forEach(p => {
-            promises.push( packWithFileBank(p, withPrefix));
+            promises.push(packWithFileBank(p, withPrefix));
         });
     }
 
@@ -46,7 +46,7 @@ export async function packFolder(withPrefix: boolean): Promise<any> {
 
     if (config.clientDirs !== undefined) {
         config.clientDirs.forEach(p => {
-            promises.push( packWithAddonBuilder(p, false, true));
+            promises.push(packWithAddonBuilder(p, false, true));
         });
     }
 
@@ -100,12 +100,55 @@ export async function unbinarizeConfig(filePath: string): Promise<boolean> {
         fs.readSync(f, firstBytes, 0, 4, 0);
         fs.closeSync(f);
 
-        if (firstBytes.toString() !== '\x00\x72\x61\x50' ) {
+        if (firstBytes.toString() !== '\x00\x72\x61\x50') {
             reject(path.basename(filePath) + ' is not a valid ArmaA binary file');
             return;
         }
 
         spawn(cfgconvertPath, ['-txt', '-dst', destPath, filePath]).on('error', reject).on('close', (code) => {
+            resolve(code === 0);
+        });
+    });
+}
+
+export async function paaToPngFile(filePath: string): Promise<boolean> {
+    steamPath = await getSteamPath();
+    if (steamPath === undefined) return;
+
+    let config = ArmaDev.Self.Config;
+
+    let cfgconvertPath = path.join(steamPath, Arma3Tools, 'TexView2', 'Pal2PacE.exe');
+
+    let extName = path.extname(filePath);
+    let destPath = path.join(path.dirname(filePath), path.basename(filePath, extName) + '.png');
+
+    return new Promise<boolean>((resolve, reject) => {
+        if (extName !== '.paa') {
+            reject('Only paa files supported');
+            return;
+        }
+        spawn(cfgconvertPath, [filePath, destPath]).on('error', reject).on('close', (code) => {
+            resolve(code === 0);
+        });
+    });
+}
+export async function pngToPaaFile(filePath: string): Promise<boolean> {
+    steamPath = await getSteamPath();
+    if (steamPath === undefined) return;
+
+    let config = ArmaDev.Self.Config;
+
+    let cfgconvertPath = path.join(steamPath, Arma3Tools, 'ImageToPAA', 'ImageToPAA.exe');
+
+    let extName = path.extname(filePath);
+    let destPath = path.join(path.dirname(filePath), path.basename(filePath, extName) + '.paa');
+
+    return new Promise<boolean>((resolve, reject) => {
+        if (extName !== '.png') {
+            reject('Only png files supported');
+            return;
+        }
+        spawn(cfgconvertPath, [filePath, destPath]).on('error', reject).on('close', (code) => {
             resolve(code === 0);
         });
     });
@@ -126,7 +169,7 @@ export async function generateKey(): Promise<boolean> {
     return new Promise<boolean>((resolve, reject) => {
         let possiblePrivateKey = config.name.toLowerCase();
 
-        if (fs.existsSync( path.join(workingDir, possiblePrivateKey))) {
+        if (fs.existsSync(path.join(workingDir, possiblePrivateKey))) {
             vscode.window.showInformationMessage('PrivateKey already exist');
             return;
         }
@@ -144,7 +187,7 @@ async function packWithFileBank(folderDir: string, withPrefix: boolean): Promise
 
     return new Promise<boolean>((resolve, reject) => {
         let prefixFile;
-        let destinationPath = path.join(config.buildPath,  ArmaDev.Self.ModServerName, 'addons');
+        let destinationPath = path.join(config.buildPath, ArmaDev.Self.ModServerName, 'addons');
         let fileName = path.basename(folderDir) + '.pbo';
 
         if (!fs.existsSync(fileBankPath)) {
@@ -164,17 +207,17 @@ async function packWithFileBank(folderDir: string, withPrefix: boolean): Promise
 
         logger.logDebug('Packing ' + folderDir + ' using FileBank (prefix: ' + prefixValue + ')');
 
-        spawn(fileBankPath, ['-property', 'prefix=' + prefixValue, '-dst', destinationPath, folderDir],  { cwd: workingDir }).on('error', reject).on('close', (code) => {
+        spawn(fileBankPath, ['-property', 'prefix=' + prefixValue, '-dst', destinationPath, folderDir], { cwd: workingDir }).on('error', reject).on('close', (code) => {
             resolve(code === 0);
         });
     });
 }
 
-async function packWithAddonBuilder(folderDir: string, binarize: boolean, sign: boolean ): Promise<boolean> {
+async function packWithAddonBuilder(folderDir: string, binarize: boolean, sign: boolean): Promise<boolean> {
     let config = ArmaDev.Self.Config;
     let addonBuilderPath = path.join(steamPath, Arma3Tools, 'AddonBuilder', 'AddonBuilder.exe');
     let privateKey = config.privateKey.toLowerCase();
-    let fullFolderPath: string = path.join(workingDir , folderDir);
+    let fullFolderPath: string = path.join(workingDir, folderDir);
     let fullBuildPath: string = path.join(workingDir, config.buildPath, ArmaDev.Self.ModClientName, 'addons');
     let fullPrivateKeyPath: string = path.join(workingDir, privateKey);
 
@@ -205,7 +248,7 @@ async function packWithAddonBuilder(folderDir: string, binarize: boolean, sign: 
 
         logger.logDebug('Packing ' + folderDir + ' using AddonBuilder');
 
-        spawn(addonBuilderPath, args, {cwd: workingDir }).on('error', (err) => reject(err.message)).on('close', (code) => {
+        spawn(addonBuilderPath, args, { cwd: workingDir }).on('error', (err) => reject(err.message)).on('close', (code) => {
             resolve(code === 0);
         });
     });

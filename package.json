@@ -1,157 +1,175 @@
 {
-    "name": "arma-dev",
-    "displayName": "Arma Dev",
-    "description": "Arma 3 Developer automation tools",
-    "icon": "images/arma-dev-logo.png",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/ole1986/vscode-arma-dev"
-    },
-    "version": "0.0.20",
-    "publisher": "ole1986",
-    "engines": {
-        "vscode": "^1.40.0"
-    },
-    "categories": [
-        "Other"
-    ],
-    "activationEvents": [
-        "onCommand:armadev.setupConfig",
-        "workspaceContains:.vscode/arma-dev.json"
-    ],
-    "main": "./out/extension",
-    "contributes": {
-        "languages": [
-            {
-                "id": "armabin",
-                "aliases": [
-                    "ArmaA Binarized"
-                ],
-                "extensions": [
-                    ".bin"
-                ]
-            }
+  "name": "arma-dev",
+  "displayName": "Arma Dev",
+  "description": "Arma 3 Developer automation tools",
+  "icon": "images/arma-dev-logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ole1986/vscode-arma-dev"
+  },
+  "version": "0.0.30",
+  "publisher": "ole1986",
+  "engines": {
+    "vscode": "^1.40.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:armadev.setupConfig",
+    "workspaceContains:.vscode/arma-dev.json"
+  ],
+  "main": "./out/extension",
+  "contributes": {
+    "languages": [
+      {
+        "id": "armabin",
+        "aliases": [
+          "ArmaA Binarized"
         ],
-        "commands": [
-            {
-                "command": "armadev.setupConfig",
-                "title": "Arma 3: Configure"
-            },
-            {
-                "command": "armadev.packFolders",
-                "title": "Arma 3: Build"
-            },
-            {
-                "command": "armadev.runClientAndLog",
-                "title": "Arma 3: Run Client (with logging)"
-            },
-            {
-                "command": "armadev.runClient",
-                "title": "Arma 3: Run Client"
-            },
-            {
-                "command": "armadev.runServer",
-                "title": "Arma 3: Run Server"
-            },
-            {
-                "command": "armadev.binarizeFile",
-                "title": "Arma 3: Binarize File"
-            },
-            {
-                "command": "armadev.unbinarizeFile",
-                "title": "Arma 3: UnBinarize File"
-            },
-            {
-                "command": "armadev.generateKey",
-                "title": "Arma 3: Generate PrivateKey"
-            },
-            {
-                "command": "armadev.transferFiles",
-                "title": "Arma 3: Transfer Files"
-            },
-            {
-                "command": "armadev.previewControl",
-                "title": "Arma 3: Preview"
-            },
-            {
-                "command": "armadev.codeLive",
-                "title": "Arma 3: Toggle Code Live"
-            }
-        ],
-        "menus": {
-            "explorer/context": [
-                {
-                    "when": "resourceLangId == cpp",
-                    "command": "armadev.binarizeFile",
-                    "group": "armadev"
-                },
-                {
-                    "when": "resourceLangId == armabin",
-                    "command": "armadev.unbinarizeFile",
-                    "group": "armadev"
-                }
-            ],
-            "editor/title": [
-                {
-                    "command": "armadev.previewControl",
-                    "group": "navigation",
-                    "when": "resourceExtname == .hpp"
-                }
-            ]
-        },
-        "configuration": {
-            "type": "object",
-            "title": "Arma Dev Configuration",
-            "properties": {
-                "arma-dev.dialogAxisMode": {
-                    "type": "number",
-                    "enum": [
-                        0,
-                        1
-                    ],
-                    "enumDescriptions": [
-                        "Truncated",
-                        "Original"
-                    ],
-                    "default": 0,
-                    "description": "How to display the dialog control axis"
-                },
-                "arma-dev.logLevel": {
-                    "type": "string",
-                    "default": "Debug",
-                    "description": "Log Level [Debug|Info|Error]"
-                },
-                "arma-dev.steamPath": {
-                    "type": "string",
-                    "default": "",
-                    "description": "The default steam path used for arma-dev (default: auto-detect)"
-                }
-            }
-        },
-        "jsonValidation": [
-            {
-                "fileMatch": "arma-dev.json",
-                "url": "./schemas/arma-dev.schema.json"
-            }
+        "extensions": [
+          ".bin"
         ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "armadev.setupConfig",
+        "title": "Arma 3: Configure"
+      },
+      {
+        "command": "armadev.packFolders",
+        "title": "Arma 3: Build"
+      },
+      {
+        "command": "armadev.runClientAndLog",
+        "title": "Arma 3: Run Client (with logging)"
+      },
+      {
+        "command": "armadev.runClient",
+        "title": "Arma 3: Run Client"
+      },
+      {
+        "command": "armadev.runServer",
+        "title": "Arma 3: Run Server"
+      },
+      {
+        "command": "armadev.binarizeFile",
+        "title": "Arma 3: Binarize File"
+      },
+      {
+        "command": "armadev.unbinarizeFile",
+        "title": "Arma 3: UnBinarize File"
+      },
+      {
+        "command": "armadev.generateKey",
+        "title": "Arma 3: Generate PrivateKey"
+      },
+      {
+        "command": "armadev.transferFiles",
+        "title": "Arma 3: Transfer Files"
+      },
+      {
+        "command": "armadev.previewControl",
+        "title": "Arma 3: Preview"
+      },
+      {
+        "command": "armadev.codeLive",
+        "title": "Arma 3: Toggle Code Live"
+      },
+      {
+        "command": "armadev.paaToPngFile",
+        "title": "Arma 3: Convert PAA File"
+      },
+      {
+        "command": "armadev.pngToPaaFile",
+        "title": "Arma 3: Convert PNG File"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceLangId == cpp",
+          "command": "armadev.binarizeFile",
+          "group": "armadev"
+        },
+        {
+          "when": "resourceLangId == armabin",
+          "command": "armadev.unbinarizeFile",
+          "group": "armadev"
+        },
+        {
+          "when": "resourceExtname == .png",
+          "command": "armadev.pngToPaaFile",
+          "group": "armadev"
+        },
+        {
+          "when": "resourceExtname == .paa",
+          "command": "armadev.paaToPngFile",
+          "group": "armadev"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "armadev.previewControl",
+          "group": "navigation",
+          "when": "resourceExtname == .hpp"
+        }
+      ]
     },
-    "scripts": {
-        "vscode:prepublish": "npm run lint && npm run compile",
-        "compile": "tsc -p ./",
-        "watch": "tsc -watch -p ./",
-        "postinstall": "node ./node_modules/vscode/bin/install",
-        "test": "npm run compile && node ./node_modules/vscode/bin/test",
-        "lint": "tslint ./src/**/*.ts"
+    "configuration": {
+      "type": "object",
+      "title": "Arma Dev Configuration",
+      "properties": {
+        "arma-dev.dialogAxisMode": {
+          "type": "number",
+          "enum": [
+            0,
+            1
+          ],
+          "enumDescriptions": [
+            "Truncated",
+            "Original"
+          ],
+          "default": 0,
+          "description": "How to display the dialog control axis"
+        },
+        "arma-dev.logLevel": {
+          "type": "string",
+          "default": "Debug",
+          "description": "Log Level [Debug|Info|Error]"
+        },
+        "arma-dev.steamPath": {
+          "type": "string",
+          "default": "",
+          "description": "The default steam path used for arma-dev (default: auto-detect)"
+        }
+      }
     },
-    "devDependencies": {
-        "@types/mocha": "^2.2.42",
-        "@types/node": "^7.0.43",
-        "tslint": "^5.20.1",
-        "typescript": "^2.9.2",
-        "vscode": "^1.1.37"
-    },
-    "dependencies": {
-        "sftpjs": "^1.3.5",
-        "testrunner": "^1.0.4"
-    }
+    "jsonValidation": [
+      {
+        "fileMatch": "arma-dev.json",
+        "url": "./schemas/arma-dev.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run lint && npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "postinstall": "node ./node_modules/vscode/bin/install",
+    "test": "npm run compile && node ./node_modules/vscode/bin/test",
+    "lint": "tslint ./src/**/*.ts"
+  },
+  "devDependencies": {
+    "@types/mocha": "^2.2.42",
+    "@types/node": "^7.0.43",
+    "tslint": "^5.20.1",
+    "typescript": "^2.9.2",
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {
+    "sftpjs": "^1.3.5",
+    "testrunner": "^1.0.4"
+  }
 }
